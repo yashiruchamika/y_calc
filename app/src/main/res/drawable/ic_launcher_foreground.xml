@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer crisp bezel frame inside 66dp safe zone (26..82) -->
+    <path
+        android:fillColor="#F5F3EE"
+        android:pathData="M33,24 L75,24 A9,9 0 0,1 84,33 L84,75 A9,9 0 0,1 75,84 L33,84 A9,9 0 0,1 24,75 L24,33 A9,9 0 0,1 33,24 Z" />
+
+    <!-- Top-left tile: Plus -->
+    <path
+        android:fillColor="#343843"
+        android:pathData="M33,27 L52.5,27 L52.5,52.5 L27,52.5 L27,33 A6,6 0 0,1 33,27 Z" />
+    <!-- Top-right tile: Minus -->
+    <path
+        android:fillColor="#343843"
+        android:pathData="M55.5,27 L75,27 A6,6 0 0,1 81,33 L81,52.5 L55.5,52.5 Z" />
+    <!-- Bottom-left tile: Multiply -->
+    <path
+        android:fillColor="#343843"
+        android:pathData="M27,55.5 L52.5,55.5 L52.5,81 L33,81 A6,6 0 0,1 27,75 Z" />
+    <!-- Bottom-right tile: Equals (Signal Orange accent) -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M55.5,55.5 L81,55.5 L81,75 A6,6 0 0,1 75,81 L55.5,81 Z" />
+
+    <!-- Plus symbol (+) centered at (39.75, 39.75) -->
+    <path
+        android:fillColor="#F5F3EE"
+        android:pathData="M38.25,33 L41.25,33 L41.25,38.25 L46.5,38.25 L46.5,41.25 L41.25,41.25 L41.25,46.5 L38.25,46.5 L38.25,41.25 L33,41.25 L33,38.25 L38.25,38.25 Z" />
+
+    <!-- Minus symbol (-) centered at (68.25, 39.75) -->
+    <path
+        android:fillColor="#F5F3EE"
+        android:pathData="M61.5,38.25 L75,38.25 L75,41.25 L61.5,41.25 Z" />
+
+    <!-- Multiply symbol (x) centered at (39.75, 68.25) -->
+    <path
+        android:fillColor="#F5F3EE"
+        android:pathData="M34.8,61.2 L39.75,66.15 L44.7,61.2 L46.8,63.3 L41.85,68.25 L46.8,73.2 L44.7,75.3 L39.75,70.35 L34.8,75.3 L32.7,73.2 L37.65,68.25 L32.7,63.3 Z" />
+
+    <!-- Equals symbol (=) centered at (68.25, 68.25) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M61.5,64.25 L75,64.25 L75,67 L61.5,67 Z M61.5,69.5 L75,69.5 L75,72.25 L61.5,72.25 Z" />
+</vector>

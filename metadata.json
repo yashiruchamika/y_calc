@@ -1,0 +1,6 @@
+{
+  "name": "Y Calculator",
+  "description": "A tactile Material 3 scientific and standard calculator with live expression evaluation, calculation history, and adaptive layouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

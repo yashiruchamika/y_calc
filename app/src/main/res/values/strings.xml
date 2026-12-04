@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Y Calculator</string>
+    <string name="cd_history">Calculation history</string>
+    <string name="cd_toggle_scientific">Toggle scientific keypad</string>
+    <string name="cd_copy_result">Copy result</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_clear_history">Clear history</string>
+    <string name="cd_close_history">Close history</string>
+    <string name="cd_theme_toggle">Toggle light or dark theme</string>
+    <string name="label_deg">DEG</string>
+    <string name="label_rad">RAD</string>
+    <string name="label_inv">INV</string>
+    <string name="label_sci">SCI</string>
+    <string name="action_clear">Clear</string>
+    <string name="history_title">History</string>
+    <string name="history_empty_title">No calculations yet</string>
+    <string name="history_empty_subtitle">Your recent equations and results will appear here. Tap any entry to reuse it.</string>
+    <string name="copied_to_clipboard">Copied %1$s</string>
+    <string name="error_divide_by_zero">Can\'t divide by 0</string>
+    <string name="error_syntax">Format error</string>
+    <string name="error_domain">Domain error</string>
+    <string name="error_overflow">Value too large</string>
+
+    <!-- Navigation -->
+    <string name="nav_calculator">Calculator</string>
+    <string name="nav_units">Units</string>
+    <string name="nav_currency">Currency</string>
+
+    <!-- Unit Converter -->
+    <string name="unit_converter_title">Unit Converter</string>
+    <string name="label_from">From</string>
+    <string name="label_to">To</string>
+    <string name="cd_swap_units">Swap units</string>
+    <string name="cd_select_unit">Select unit</string>
+    <string name="unit_select_title">Select %1$s unit</string>
+
+    <!-- Currency Converter -->
+    <string name="currency_converter_title">Currency</string>
+    <string name="cd_swap_currencies">Swap currencies</string>
+    <string name="cd_refresh_rates">Refresh online rates</string>
+    <string name="currency_select_title">Select currency</string>
+    <string name="currency_search_hint">Search code or currency name</string>
+    <string name="currency_loading">Fetching live exchange rates…</string>
+    <string name="currency_error_offline">Could not load live rates. Check your connection and try again.</string>
+    <string name="currency_retry">Retry</string>
+    <string name="currency_updated_at">Live rate • %1$s</string>
+    <string name="currency_no_matches">No matching currencies found</string>
+</resources>

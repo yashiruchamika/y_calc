@@ -4,45 +4,37 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer crisp bezel frame inside 66dp safe zone (26..82) -->
-    <path
-        android:fillColor="#F5F3EE"
-        android:pathData="M33,24 L75,24 A9,9 0 0,1 84,33 L84,75 A9,9 0 0,1 75,84 L33,84 A9,9 0 0,1 24,75 L24,33 A9,9 0 0,1 33,24 Z" />
-
     <!-- Top-left tile: Plus -->
     <path
-        android:fillColor="#343843"
-        android:pathData="M33,27 L52.5,27 L52.5,52.5 L27,52.5 L27,33 A6,6 0 0,1 33,27 Z" />
+        android:fillColor="#253140"
+        android:pathData="M33,26 L45,26 A7,7 0 0,1 52,33 L52,45 A7,7 0 0,1 45,52 L33,52 A7,7 0 0,1 26,45 L26,33 A7,7 0 0,1 33,26 Z" />
     <!-- Top-right tile: Minus -->
     <path
-        android:fillColor="#343843"
-        android:pathData="M55.5,27 L75,27 A6,6 0 0,1 81,33 L81,52.5 L55.5,52.5 Z" />
+        android:fillColor="#253140"
+        android:pathData="M63,26 L75,26 A7,7 0 0,1 82,33 L82,45 A7,7 0 0,1 75,52 L63,52 A7,7 0 0,1 56,45 L56,33 A7,7 0 0,1 63,26 Z" />
     <!-- Bottom-left tile: Multiply -->
     <path
-        android:fillColor="#343843"
-        android:pathData="M27,55.5 L52.5,55.5 L52.5,81 L33,81 A6,6 0 0,1 27,75 Z" />
-    <!-- Bottom-right tile: Equals (Signal Orange accent) -->
+        android:fillColor="#253140"
+        android:pathData="M33,56 L45,56 A7,7 0 0,1 52,63 L52,75 A7,7 0 0,1 45,82 L33,82 A7,7 0 0,1 26,75 L26,63 A7,7 0 0,1 33,56 Z" />
+    <!-- Bottom-right circular tile: Equals -->
     <path
-        android:fillColor="#FF6B35"
-        android:pathData="M55.5,55.5 L81,55.5 L81,75 A6,6 0 0,1 75,81 L55.5,81 Z" />
+        android:fillColor="#0061A4"
+        android:pathData="M56,69 A13,13 0 1,0 82,69 A13,13 0 1,0 56,69 Z" />
 
-    <!-- Plus symbol (+) centered at (39.75, 39.75) -->
+    <!-- Plus symbol (+) -->
     <path
-        android:fillColor="#F5F3EE"
-        android:pathData="M38.25,33 L41.25,33 L41.25,38.25 L46.5,38.25 L46.5,41.25 L41.25,41.25 L41.25,46.5 L38.25,46.5 L38.25,41.25 L33,41.25 L33,38.25 L38.25,38.25 Z" />
-
-    <!-- Minus symbol (-) centered at (68.25, 39.75) -->
+        android:fillColor="#F3F4F9"
+        android:pathData="M37.4,32.5 L40.6,32.5 L40.6,37.4 L45.5,37.4 L45.5,40.6 L40.6,40.6 L40.6,45.5 L37.4,45.5 L37.4,40.6 L32.5,40.6 L32.5,37.4 L37.4,37.4 Z" />
+    <!-- Minus symbol (-) -->
     <path
-        android:fillColor="#F5F3EE"
-        android:pathData="M61.5,38.25 L75,38.25 L75,41.25 L61.5,41.25 Z" />
-
-    <!-- Multiply symbol (x) centered at (39.75, 68.25) -->
+        android:fillColor="#F3F4F9"
+        android:pathData="M62.5,37.4 L75.5,37.4 L75.5,40.6 L62.5,40.6 Z" />
+    <!-- Multiply symbol (x) -->
     <path
-        android:fillColor="#F5F3EE"
-        android:pathData="M34.8,61.2 L39.75,66.15 L44.7,61.2 L46.8,63.3 L41.85,68.25 L46.8,73.2 L44.7,75.3 L39.75,70.35 L34.8,75.3 L32.7,73.2 L37.65,68.25 L32.7,63.3 Z" />
-
-    <!-- Equals symbol (=) centered at (68.25, 68.25) -->
+        android:fillColor="#F3F4F9"
+        android:pathData="M34.2,62.1 L39,66.9 L43.8,62.1 L45.9,64.2 L41.1,69 L45.9,73.8 L43.8,75.9 L39,71.1 L34.2,75.9 L32.1,73.8 L36.9,69 L32.1,64.2 Z" />
+    <!-- Equals symbol (=) -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M61.5,64.25 L75,64.25 L75,67 L61.5,67 Z M61.5,69.5 L75,69.5 L75,72.25 L61.5,72.25 Z" />
+        android:pathData="M62.5,64.6 L75.5,64.6 L75.5,67.4 L62.5,67.4 Z M62.5,70.6 L75.5,70.6 L75.5,73.4 L62.5,73.4 Z" />
 </vector>

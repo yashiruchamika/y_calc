@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome silhouette inside 66dp safe zone (26..82) with cutouts for +, -, x, = -->
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="
+            M33,26 L45,26 A7,7 0 0,1 52,33 L52,45 A7,7 0 0,1 45,52 L33,52 A7,7 0 0,1 26,45 L26,33 A7,7 0 0,1 33,26 Z
+            M37.4,32.5 L40.6,32.5 L40.6,37.4 L45.5,37.4 L45.5,40.6 L40.6,40.6 L40.6,45.5 L37.4,45.5 L37.4,40.6 L32.5,40.6 L32.5,37.4 L37.4,37.4 Z
+
+            M63,26 L75,26 A7,7 0 0,1 82,33 L82,45 A7,7 0 0,1 75,52 L63,52 A7,7 0 0,1 56,45 L56,33 A7,7 0 0,1 63,26 Z
+            M62.5,37.4 L75.5,37.4 L75.5,40.6 L62.5,40.6 Z
+
+            M33,56 L45,56 A7,7 0 0,1 52,63 L52,75 A7,7 0 0,1 45,82 L33,82 A7,7 0 0,1 26,75 L26,63 A7,7 0 0,1 33,56 Z
+            M34.2,62.1 L39,66.9 L43.8,62.1 L45.9,64.2 L41.1,69 L45.9,73.8 L43.8,75.9 L39,71.1 L34.2,75.9 L32.1,73.8 L36.9,69 L32.1,64.2 Z
+
+            M56,69 A13,13 0 1,0 82,69 A13,13 0 1,0 56,69 Z
+            M62.5,64.6 L75.5,64.6 L75.5,67.4 L62.5,67.4 Z
+            M62.5,70.6 L75.5,70.6 L75.5,73.4 L62.5,73.4 Z" />
+</vector>

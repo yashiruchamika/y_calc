@@ -9,6 +9,14 @@ A modern Android calculator application built with Kotlin, Jetpack Compose, and 
 
 ---
 
+## Preview
+
+| Calculator | Unit Converter | Currency Converter |
+| :---: | :---: | :---: |
+| <img src="public/assets/aistudio/screenshot_1_37840344.png" width="240" alt="Calculator screen" /> | <img src="public/assets/aistudio/screenshot_2_004d59e2.png" width="240" alt="Unit Converter screen" /> | <img src="public/assets/aistudio/screenshot_3_5801d0a4.png" width="240" alt="Currency Converter screen" /> |
+
+---
+
 ## Features
 
 ### 1. Standard & Scientific Calculator

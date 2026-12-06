@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.CalculatorViewModel
 import com.example.ui.CurrencyConverterViewModel
+import com.example.ui.FiringOrderViewModel
 import com.example.ui.UnitConverterViewModel
 import com.example.ui.YCalculatorApp
 import com.example.ui.theme.CalculatorTheme
@@ -22,6 +23,7 @@ class MainActivity : ComponentActivity() {
             val calculatorViewModel: CalculatorViewModel = viewModel()
             val unitConverterViewModel: UnitConverterViewModel = viewModel()
             val currencyConverterViewModel: CurrencyConverterViewModel = viewModel()
+            val firingOrderViewModel: FiringOrderViewModel = viewModel()
             val uiState by calculatorViewModel.uiState.collectAsStateWithLifecycle()
             val systemDark = isSystemInDarkTheme()
             val isDark = uiState.darkThemeOverride ?: systemDark
@@ -31,6 +33,7 @@ class MainActivity : ComponentActivity() {
                     calculatorViewModel = calculatorViewModel,
                     unitConverterViewModel = unitConverterViewModel,
                     currencyConverterViewModel = currencyConverterViewModel,
+                    firingOrderViewModel = firingOrderViewModel,
                     isDarkTheme = isDark,
                 )
             }

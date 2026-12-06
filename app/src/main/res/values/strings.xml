@@ -22,9 +22,10 @@
     <string name="error_overflow">Value too large</string>
 
     <!-- Navigation -->
-    <string name="nav_calculator">Calculator</string>
+    <string name="nav_calculator">Calc</string>
     <string name="nav_units">Units</string>
     <string name="nav_currency">Currency</string>
+    <string name="nav_engine">Engine</string>
 
     <!-- Unit Converter -->
     <string name="unit_converter_title">Unit Converter</string>
@@ -33,6 +34,30 @@
     <string name="cd_swap_units">Swap units</string>
     <string name="cd_select_unit">Select unit</string>
     <string name="unit_select_title">Select %1$s unit</string>
+    <string name="unit_cat_engine">Engine</string>
+    <string name="engine_solve_for">Solve for</string>
+    <string name="engine_label_power">Power</string>
+    <string name="engine_label_torque">Torque</string>
+    <string name="engine_label_rpm">Engine Speed</string>
+    <string name="engine_editing">Editing</string>
+    <string name="engine_result">Result</string>
+
+    <!-- Engine & Firing Order -->
+    <string name="engine_hub_title">Engine Lab</string>
+    <string name="engine_tab_power">Power &amp; Torque</string>
+    <string name="engine_tab_firing">Firing Order</string>
+    <string name="firing_cylinders_label">Cylinders</string>
+    <string name="firing_interval_label">Interval</string>
+    <string name="firing_crank_label">Crankshaft</string>
+    <string name="firing_cycle_4stroke">4-Stroke (720°)</string>
+    <string name="firing_cycle_2stroke">2-Stroke (360°)</string>
+    <string name="firing_play">Play</string>
+    <string name="firing_pause">Pause</string>
+    <string name="firing_step">Step</string>
+    <string name="firing_bank_left">Bank 1 (Left)</string>
+    <string name="firing_bank_right">Bank 2 (Right)</string>
+    <string name="firing_inline_bank">Cylinder Bank</string>
+    <string name="firing_active_cyl">Firing Cyl %1$d @ %2$s</string>
 
     <!-- Currency Converter -->
     <string name="currency_converter_title">Currency</string>

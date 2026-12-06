@@ -97,7 +97,7 @@ fun UnitConverterScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 items(UnitCategory.entries) { category ->
-                    val selected = category == uiState.category
+                    val selected = !uiState.isEngineMode && category == uiState.category
                     FilterChip(
                         selected = selected,
                         onClick = { viewModel.onSelectCategory(category) },
@@ -118,6 +118,45 @@ fun UnitConverterScreen(
                         modifier = Modifier.testTag("unit_cat_${category.name}"),
                     )
                 }
+                item {
+                    FilterChip(
+                        selected = uiState.isEngineMode,
+                        onClick = viewModel::onSelectEngineMode,
+                        label = {
+                            Text(
+                                text = stringResource(R.string.unit_cat_engine),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            selectedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        ),
+                        border = null,
+                        shape = CircleShape,
+                        modifier = Modifier.testTag("unit_cat_ENGINE"),
+                    )
+                }
+            }
+
+            val copyTargetText = if (uiState.isEngineMode) {
+                val e = uiState.engineState
+                val sym = when (e.solveFor) {
+                    EngineVariable.POWER -> e.powerUnit.symbol
+                    EngineVariable.TORQUE -> e.torqueUnit.symbol
+                    EngineVariable.RPM -> e.rpmUnit.symbol
+                }
+                if (e.solvedPlain.isNotEmpty()) "${e.solvedFormatted} $sym" else ""
+            } else {
+                uiState.outputFormatted
+            }
+
+            val hasCopyable = if (uiState.isEngineMode) {
+                uiState.engineState.solvedPlain.isNotEmpty()
+            } else {
+                uiState.outputPlain.isNotEmpty()
             }
 
             if (isWide) {
@@ -127,26 +166,40 @@ fun UnitConverterScreen(
                         .weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    UnitCardsColumn(
-                        uiState = uiState,
-                        displayInput = viewModel.formattedInput(),
-                        onPickFrom = { pickerTarget = UnitPickerTarget.FROM },
-                        onPickTo = { pickerTarget = UnitPickerTarget.TO },
-                        onSwap = viewModel::onSwapUnits,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                    )
+                    if (uiState.isEngineMode) {
+                        EngineCardsColumn(
+                            engineState = uiState.engineState,
+                            formatInput = viewModel::formatRawInput,
+                            onSelectSolveFor = viewModel::onSelectEngineSolveFor,
+                            onSelectInput = viewModel::onSelectEngineInput,
+                            onCyclePowerUnit = viewModel::onCycleEnginePowerUnit,
+                            onCycleTorqueUnit = viewModel::onCycleEngineTorqueUnit,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
+                        )
+                    } else {
+                        UnitCardsColumn(
+                            uiState = uiState,
+                            displayInput = viewModel.formattedInput(),
+                            onPickFrom = { pickerTarget = UnitPickerTarget.FROM },
+                            onPickTo = { pickerTarget = UnitPickerTarget.TO },
+                            onSwap = viewModel::onSwapUnits,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
+                        )
+                    }
                     ConverterNumericKeypad(
-                        supportsNegative = uiState.category.supportsNegative,
-                        hasCopyableResult = uiState.outputPlain.isNotEmpty(),
+                        supportsNegative = !uiState.isEngineMode && uiState.category.supportsNegative,
+                        hasCopyableResult = hasCopyable,
                         onDigit = viewModel::onDigit,
                         onDecimal = viewModel::onDecimal,
                         onToggleSign = viewModel::onToggleSign,
                         onBackspace = viewModel::onBackspace,
                         onClear = viewModel::onClear,
                         onSwap = viewModel::onSwapUnits,
-                        onCopy = { onCopyResult(uiState.outputFormatted) },
+                        onCopy = { if (copyTargetText.isNotEmpty()) onCopyResult(copyTargetText) },
                         compactKeys = isCompactHeight,
                         modifier = Modifier
                             .weight(1f)
@@ -166,31 +219,45 @@ fun UnitConverterScreen(
                             .fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        UnitCardsColumn(
-                            uiState = uiState,
-                            displayInput = viewModel.formattedInput(),
-                            onPickFrom = { pickerTarget = UnitPickerTarget.FROM },
-                            onPickTo = { pickerTarget = UnitPickerTarget.TO },
-                            onSwap = viewModel::onSwapUnits,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(0.45f),
-                        )
+                        if (uiState.isEngineMode) {
+                            EngineCardsColumn(
+                                engineState = uiState.engineState,
+                                formatInput = viewModel::formatRawInput,
+                                onSelectSolveFor = viewModel::onSelectEngineSolveFor,
+                                onSelectInput = viewModel::onSelectEngineInput,
+                                onCyclePowerUnit = viewModel::onCycleEnginePowerUnit,
+                                onCycleTorqueUnit = viewModel::onCycleEngineTorqueUnit,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(0.50f),
+                            )
+                        } else {
+                            UnitCardsColumn(
+                                uiState = uiState,
+                                displayInput = viewModel.formattedInput(),
+                                onPickFrom = { pickerTarget = UnitPickerTarget.FROM },
+                                onPickTo = { pickerTarget = UnitPickerTarget.TO },
+                                onSwap = viewModel::onSwapUnits,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(0.45f),
+                            )
+                        }
 
                         ConverterNumericKeypad(
-                            supportsNegative = uiState.category.supportsNegative,
-                            hasCopyableResult = uiState.outputPlain.isNotEmpty(),
+                            supportsNegative = !uiState.isEngineMode && uiState.category.supportsNegative,
+                            hasCopyableResult = hasCopyable,
                             onDigit = viewModel::onDigit,
                             onDecimal = viewModel::onDecimal,
                             onToggleSign = viewModel::onToggleSign,
                             onBackspace = viewModel::onBackspace,
                             onClear = viewModel::onClear,
                             onSwap = viewModel::onSwapUnits,
-                            onCopy = { onCopyResult(uiState.outputFormatted) },
-                            compactKeys = false,
+                            onCopy = { if (copyTargetText.isNotEmpty()) onCopyResult(copyTargetText) },
+                            compactKeys = uiState.isEngineMode,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .weight(0.55f),
+                                .weight(if (uiState.isEngineMode) 0.50f else 0.55f),
                         )
                     }
                 }

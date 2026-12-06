@@ -13,6 +13,9 @@ enum class UnitCategory(
     TIME("Time"),
     DATA("Data"),
     ENERGY("Energy"),
+    POWER("Power"),
+    TORQUE("Torque"),
+    RPM("RPM"),
     PRESSURE("Pressure"),
 }
 
@@ -152,6 +155,29 @@ object UnitConverterEngine {
         linear("kcal", "Kilocalorie", "kcal", UnitCategory.ENERGY, 4184.0),
         linear("wh", "Watt-hour", "Wh", UnitCategory.ENERGY, 3600.0),
         linear("kwh", "Kilowatt-hour", "kWh", UnitCategory.ENERGY, 3_600_000.0),
+        linear("btu", "BTU", "BTU", UnitCategory.ENERGY, 1055.05585262),
+        linear("hph", "Horsepower-hour", "hp·h", UnitCategory.ENERGY, 2_684_519.5376961727),
+
+        // Power (base: watt)
+        linear("w", "Watt", "W", UnitCategory.POWER, 1.0),
+        linear("kw", "Kilowatt", "kW", UnitCategory.POWER, 1000.0),
+        linear("mw", "Megawatt", "MW", UnitCategory.POWER, 1_000_000.0),
+        linear("hp", "Horsepower", "hp", UnitCategory.POWER, 745.6998715822702),
+        linear("ps", "Metric Horsepower", "PS", UnitCategory.POWER, 735.49875),
+        linear("btuh", "BTU / hour", "BTU/h", UnitCategory.POWER, 1055.05585262 / 3600.0),
+
+        // Torque (base: newton-meter)
+        linear("nm", "Newton-meter", "N·m", UnitCategory.TORQUE, 1.0),
+        linear("knm", "Kilonewton-meter", "kN·m", UnitCategory.TORQUE, 1000.0),
+        linear("lbft", "Pound-foot", "lb·ft", UnitCategory.TORQUE, 1.3558179483314004),
+        linear("lbin", "Pound-inch", "lb·in", UnitCategory.TORQUE, 0.1129848290276167),
+        linear("kgfm", "Kilogram-force meter", "kgf·m", UnitCategory.TORQUE, 9.80665),
+
+        // Rotational Speed / RPM (base: rpm)
+        linear("rpm", "Revolutions / min", "rpm", UnitCategory.RPM, 1.0),
+        linear("rps", "Revolutions / sec", "rps", UnitCategory.RPM, 60.0),
+        linear("rads", "Radians / sec", "rad/s", UnitCategory.RPM, 30.0 / kotlin.math.PI),
+        linear("degs", "Degrees / sec", "°/s", UnitCategory.RPM, 1.0 / 6.0),
 
         // Pressure (base: pascal)
         linear("pa", "Pascal", "Pa", UnitCategory.PRESSURE, 1.0),
@@ -176,6 +202,9 @@ object UnitConverterEngine {
             UnitCategory.TIME -> units.first { it.id == "h" } to units.first { it.id == "min" }
             UnitCategory.DATA -> units.first { it.id == "gb" } to units.first { it.id == "mb" }
             UnitCategory.ENERGY -> units.first { it.id == "kcal" } to units.first { it.id == "kj" }
+            UnitCategory.POWER -> units.first { it.id == "hp" } to units.first { it.id == "kw" }
+            UnitCategory.TORQUE -> units.first { it.id == "nm" } to units.first { it.id == "lbft" }
+            UnitCategory.RPM -> units.first { it.id == "rpm" } to units.first { it.id == "rads" }
             UnitCategory.PRESSURE -> units.first { it.id == "bar" } to units.first { it.id == "psi" }
         }
     }
@@ -197,5 +226,23 @@ object UnitConverterEngine {
             plainValue = plain,
             formattedValue = formatted,
         )
+    }
+}
+
+object EnginePowerSolver {
+    private const val TWO_PI_OVER_60 = (2.0 * kotlin.math.PI) / 60.0
+
+    fun solvePowerWatts(torqueNm: Double, rpm: Double): Double {
+        return torqueNm * rpm * TWO_PI_OVER_60
+    }
+
+    fun solveTorqueNm(powerWatts: Double, rpm: Double): Double? {
+        if (rpm == 0.0) return null
+        return powerWatts / (rpm * TWO_PI_OVER_60)
+    }
+
+    fun solveRpm(powerWatts: Double, torqueNm: Double): Double? {
+        if (torqueNm == 0.0) return null
+        return powerWatts / (torqueNm * TWO_PI_OVER_60)
     }
 }

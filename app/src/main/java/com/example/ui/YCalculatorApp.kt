@@ -19,9 +19,11 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.CurrencyExchange
+import androidx.compose.material.icons.filled.Engineering
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.CurrencyExchange
+import androidx.compose.material.icons.outlined.Engineering
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -73,6 +75,12 @@ enum class AppDestination(
         unselectedIcon = Icons.Outlined.CurrencyExchange,
         testTag = "nav_currency",
     ),
+    ENGINE(
+        labelRes = R.string.nav_engine,
+        selectedIcon = Icons.Filled.Engineering,
+        unselectedIcon = Icons.Outlined.Engineering,
+        testTag = "nav_engine",
+    ),
 }
 
 @Composable
@@ -80,6 +88,7 @@ fun YCalculatorApp(
     calculatorViewModel: CalculatorViewModel,
     unitConverterViewModel: UnitConverterViewModel,
     currencyConverterViewModel: CurrencyConverterViewModel,
+    firingOrderViewModel: FiringOrderViewModel,
     isDarkTheme: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -131,6 +140,8 @@ fun YCalculatorApp(
                                     Text(
                                         text = stringResource(dest.labelRes),
                                         style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1,
+                                        softWrap = false,
                                     )
                                 },
                                 modifier = Modifier.testTag(dest.testTag),
@@ -168,6 +179,8 @@ fun YCalculatorApp(
                                     Text(
                                         text = stringResource(dest.labelRes),
                                         style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1,
+                                        softWrap = false,
                                     )
                                 },
                                 modifier = Modifier.testTag(dest.testTag),
@@ -194,6 +207,11 @@ fun YCalculatorApp(
                             )
                             AppDestination.CURRENCY -> CurrencyConverterScreen(
                                 viewModel = currencyConverterViewModel,
+                                onCopyResult = copyToClipboard,
+                            )
+                            AppDestination.ENGINE -> EngineHubScreen(
+                                firingOrderViewModel = firingOrderViewModel,
+                                unitConverterViewModel = unitConverterViewModel,
                                 onCopyResult = copyToClipboard,
                             )
                         }

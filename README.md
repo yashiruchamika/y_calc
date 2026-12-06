@@ -14,11 +14,11 @@ A modern Android calculator application built with Kotlin, Jetpack Compose, and 
 
 | Calculator | Unit Converter | Currency Converter |
 | :---: | :---: | :---: |
-| <img src="public/assets/aistudio/screenshot_1_37840344.png" width="240" alt="Calculator screen" /> | <img src="public/assets/aistudio/screenshot_2_004d59e2.png" width="240" alt="Unit Converter screen" /> | <img src="public/assets/aistudio/screenshot_3_5801d0a4.png" width="240" alt="Currency Converter screen" /> |
+| <img src="public/assets/img/screenshot_1_37840344.png" width="240" alt="Calculator screen" /> | <img src="public/assets/img/screenshot_2_004d59e2.png" width="240" alt="Unit Converter screen" /> | <img src="public/assets/img/screenshot_3_5801d0a4.png" width="240" alt="Currency Converter screen" /> |
 
 | Firing Order | Power & Torque |
 | :---: | :---: |
-| <img src="public/assets/aistudio/screenshot_1_d327fbc1.png" width="240" alt="Engine Lab Firing Order screen" /> | <img src="public/assets/aistudio/screenshot_2_6e55cb0a.png" width="240" alt="Engine Lab Power and Torque screen" /> |
+| <img src="public/assets/img/screenshot_1_d327fbc1.png" width="240" alt="Engine Lab Firing Order screen" /> | <img src="public/assets/img/screenshot_2_6e55cb0a.png" width="240" alt="Engine Lab Power and Torque screen" /> |
 
 ---
 
